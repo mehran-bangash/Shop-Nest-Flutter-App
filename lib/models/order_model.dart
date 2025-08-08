@@ -27,7 +27,7 @@ class OrderModel {
       'orderId': orderId,
       'userId': userId,
       'totalPrice': totalPrice,
-      'orderDateTime': Timestamp.fromDate(orderDateTime), // Store as Timestamp
+      'orderDateTime': Timestamp.fromDate(orderDateTime), 
       'userFullName': userFullName,
       'userAddress': userAddress,
       'userZipcode': userZipcode,
@@ -43,7 +43,7 @@ class OrderModel {
       totalPrice: (map['totalPrice'] as num).toDouble(),
       orderDateTime: map['orderDateTime'] is Timestamp
           ? (map['orderDateTime'] as Timestamp).toDate()
-          : DateTime.parse(map['orderDateTime']), // 🔥 fallback if it's a string
+          : DateTime.parse(map['orderDateTime']), 
       userFullName: map['userFullName'],
       userAddress: map['userAddress'],
       userZipcode: map['userZipcode'],

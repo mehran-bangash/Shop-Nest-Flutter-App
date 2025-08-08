@@ -11,7 +11,7 @@ class StripeService {
   Map<String, dynamic>? paymentIntent;
 
   Future<bool> makePayment(String amount) async {
-    print("🟡 makePayment STARTED with amount: $amount");
+    print(" makePayment STARTED with amount: $amount");
 
     try {
       paymentIntent = await createPayment(amount, "USD");
@@ -46,11 +46,11 @@ class StripeService {
   }
 
   Future<Map<String, dynamic>?> createPayment(String amount, String currency) async {
-    print("🟡 createPayment called for amount: $amount, currency: $currency");
+    print(" createPayment called for amount: $amount, currency: $currency");
 
     try {
       final calculatedAmount = calculateAmount(amount);
-      print("🔵 Calculated Stripe amount (in cents): $calculatedAmount");
+      print(" Calculated Stripe amount (in cents): $calculatedAmount");
 
       final body = {
         'amount': calculatedAmount.toString(),
