@@ -21,7 +21,7 @@ class OrderModel {
     required this.paymentMethod,
   });
 
-  /// ✅ Convert object to Map for saving to Firestore
+ 
   Map<String, dynamic> toMap() {
     return {
       'orderId': orderId,
@@ -35,7 +35,7 @@ class OrderModel {
     };
   }
 
-  /// ✅ Create object from Firestore document snapshot
+
   factory OrderModel.fromMap(Map<String, dynamic> map) {
     return OrderModel(
       orderId: map['orderId'],
@@ -52,7 +52,6 @@ class OrderModel {
   }
 
 
-  /// ✅ Create a modified copy of the current object
   OrderModel copyWith({
     String? orderId,
     String? userId,

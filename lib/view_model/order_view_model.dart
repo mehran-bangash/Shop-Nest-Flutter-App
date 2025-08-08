@@ -17,12 +17,12 @@ class OrderViewModel extends ChangeNotifier {
       if (order != null) {
         print("🔍 User Id ${order.userId} | Latest order fetched: ${order.orderId}, Total: ${order.totalPrice}");
       } else {
-        print("ℹ️ No latest order found.");
+        print(" No latest order found.");
       }
 
       return order;
     } catch (e) {
-      print("❌ Error getting latest order: $e");
+      print(" Error getting latest order: $e");
       return null;
     }
   }

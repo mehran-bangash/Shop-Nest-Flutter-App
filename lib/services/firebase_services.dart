@@ -134,11 +134,11 @@ class FirebaseServices {
       if (snapshot.docs.isNotEmpty) {
         return OrderModel.fromMap(snapshot.docs.first.data());
       } else {
-        print("📭 No orders found for user: $userId");
+        print("No orders found for user: $userId");
         return null;
       }
     } catch (e) {
-      print("🔥 Error fetching latest order: $e");
+      print(" Error fetching latest order: $e");
       return null;
     }
   }

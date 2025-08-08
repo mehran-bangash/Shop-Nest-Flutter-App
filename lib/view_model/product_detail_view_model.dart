@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 class ProductDetailViewModel extends ChangeNotifier {
   int _quantity = 1;
   double _totalPrice = 0;
-  double _unitPrice = 0; // 👈 initialized safely
+  double _unitPrice = 0; 
 
   int get quantity => _quantity;
   double get totalPrice => _totalPrice;

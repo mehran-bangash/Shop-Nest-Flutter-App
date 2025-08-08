@@ -17,12 +17,12 @@ class StripeService {
       paymentIntent = await createPayment(amount, "USD");
 
       if (paymentIntent == null) {
-        print("🔴 Failed to create payment intent");
+        print(" Failed to create payment intent");
         Utils.toastMessage("Failed to create payment intent");
         return false;
       }
 
-      print("🟢 PaymentIntent created: $paymentIntent");
+      print(" PaymentIntent created: $paymentIntent");
 
       await Stripe.instance.initPaymentSheet(
         paymentSheetParameters: SetupPaymentSheetParameters(
@@ -32,14 +32,14 @@ class StripeService {
         ),
       );
 
-      print("🟢 Payment sheet initialized");
+      print(" Payment sheet initialized");
 
       bool result = await displayPaymentSheet();
-      print("🟢 Payment result from sheet: $result");
+      print("Payment result from sheet: $result");
       return result;
 
     } catch (e) {
-      print("🔴 Exception in makePayment: $e");
+      print("Exception in makePayment: $e");
       Utils.toastMessage("Payment failed: ${e.toString()}");
       return false;
     }
@@ -69,32 +69,32 @@ class StripeService {
         ),
       );
 
-      print("🟢 Stripe response: ${response.data}");
+      print("Stripe response: ${response.data}");
       return response.data as Map<String, dynamic>;
 
     } catch (e) {
-      print("🔴 Error in createPayment: $e");
+      print(" Error in createPayment: $e");
       Utils.toastMessage('Payment creation error: $e');
       rethrow;
     }
   }
 
   Future<bool> displayPaymentSheet() async {
-    print("🟡 Trying to show payment sheet...");
+    print(" Trying to show payment sheet...");
 
     try {
       await Stripe.instance.presentPaymentSheet();
       Utils.toastMessage("Payment successful");
-      print("🟢 Payment successful from Stripe sheet");
+      print(" Payment successful from Stripe sheet");
       return true;
 
     } on StripeException catch (e) {
-      print("🔴 StripeException: ${e.error.localizedMessage}");
+      print(" StripeException: ${e.error.localizedMessage}");
       Utils.toastMessage("Payment cancelled or failed: ${e.error.localizedMessage}");
       return false;
 
     } catch (e) {
-      print("🔴 General exception in displayPaymentSheet: $e");
+      print(" General exception in displayPaymentSheet: $e");
       Utils.toastMessage("Unexpected error: ${e.toString()}");
       return false;
     }
@@ -102,7 +102,7 @@ class StripeService {
 
   int calculateAmount(String amount) {
     final calculated = (double.parse(amount) * 100).round();
-    print("🔵 calculateAmount: $amount -> $calculated");
+    print(" calculateAmount: $amount -> $calculated");
     return calculated;
   }
 }
